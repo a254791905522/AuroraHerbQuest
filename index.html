@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurora Herb Quest</title>
+  <meta name="description" content="An offline thermal-spring herbal alchemy puzzle. Brew recipes from 24 herbs across 4 hot springs to satisfy visiting travelers. 50 levels across 5 chapters.">
+  <style>
+    :root {
+      --bg: #0e1b2a;
+      --panel: #1f3247;
+      --panel-alt: #172638;
+      --text: #e8eef2;
+      --muted: #9eb3c5;
+      --accent: #7bc95f;
+      --accent-2: #4ab6c7;
+      --success: #6ddd99;
+      --danger: #ee6756;
+      --line: rgba(255,255,255,.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero .intro {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Screenshots */
+    .screens { padding: 40px 0; }
+    .screens h2, section h2 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .shot-card img { width: 100%; display: block; }
+    .shot-card h3 { font-size: 15px; padding: 12px 14px 4px; }
+    .shot-card p { font-size: 13px; color: var(--muted); padding: 0 14px 14px; }
+
+    /* About */
+    .about { padding: 40px 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .card p { margin-bottom: 14px; color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+    .card strong { color: var(--text); }
+
+    /* How to Play */
+    .howto { padding: 40px 0; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .step {
+      display: inline-block;
+      width: 32px; height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--muted); }
+
+    /* Support */
+    .support { padding: 40px 0; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* App Info */
+    .info { padding: 40px 0; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .info-grid > div {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .info-grid .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+    }
+    .info-grid .value { font-size: 15px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer > div { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="badge">Games / Puzzle / Simulation</div>
+      <h1>Aurora Herb Quest</h1>
+      <p class="subtitle">Thermal springs. Herbal alchemy.</p>
+      <p class="intro">An offline thermal-spring herbal alchemy puzzle. Combine 24 herbs across four hot springs to satisfy visiting travelers. 50 levels across five chapters and four seasons. No ads, no internet, no accounts.</p>
+    </header>
+
+    <section class="screens">
+      <h2>Screenshots</h2>
+      <div class="grid">
+        <div class="shot-card">
+          <img src="screenshots_65/01_menu.png" alt="Main menu of Aurora Herb Quest">
+          <h3>Main Menu</h3>
+          <p>Choose Start Soaking, Level Select, or Settings from the home screen.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/02_game1.png" alt="Early chapter brewing tutorial">
+          <h3>First Springs</h3>
+          <p>Chapter 1 introduces the Blaa and Snjor pools with three herbs and simple visitor requests.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/03_game2.png" alt="Mid-game chapter with four pools">
+          <h3>Aurora Pools</h3>
+          <p>Chapter 3 unlocks all four hot springs and adds forbidden-element constraints to recipes.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/04_game_success.png" alt="Brew success with stars and coins">
+          <h3>Brew Success</h3>
+          <p>Satisfy a visitor to earn stars and silver coins. Three-star every level to complete the quest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About Aurora Herb Quest</h2>
+      <div class="card">
+        <p><strong>Aurora Herb Quest</strong> is a single-player herbal alchemy puzzle built with SpriteKit. You run a thermal-spring bathhouse in an aurora-lit valley. Visitors arrive with requests tied to the five elements &mdash; Fire, Water, Earth, Air, and Light &mdash; and you brew recipes by pairing herbs and choosing a hot spring.</p>
+        <p>The game spans <strong>50 levels</strong> across five chapters and four seasons. Each chapter unlocks more herbs from the 24-herb library and activates more of the four hot springs: Blaa (Blue Lagoon), Leynd (Secret Valley), Nord (Aurora), and Snjor (Snow Spring). Each season shifts the palette and the preferred herbs.</p>
+        <p>Each level serves 3 to 5 visitors. Every visitor states a primary element requirement, a secondary element requirement, and (from chapter 2) a forbidden element to avoid. You select two herbs and one pool, then tap Brew. The chain calculator sums the herb coordinates plus the pool bonus, and the recipe scores against the visitor's request.</p>
+      </div>
+    </section>
+
+    <section class="howto">
+      <h2>How to Play</h2>
+      <div class="features">
+        <div class="feature-card">
+          <span class="step">1</span>
+          <h3>Start Soaking</h3>
+          <p>Tap Start Soaking on the main menu to continue from your highest unlocked level, or visit Level Select to replay any stage.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">2</span>
+          <h3>Read the Visitor</h3>
+          <p>The top bar shows chapter, level, and progress. The visitor's name and element requirements appear below. Red text marks a forbidden element.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">3</span>
+          <h3>Pick a Pool</h3>
+          <p>Tap one of the active hot-spring pools at the center. Each pool adds a different element bonus to the recipe. Some levels auto-select a single pool.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">4</span>
+          <h3>Choose Two Herbs</h3>
+          <p>Tap two herb cards from the bottom row. The preview line shows the combined element coordinates before you brew.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">5</span>
+          <h3>Brew and Score</h3>
+          <p>Tap Brew to serve the visitor. Meet the primary and secondary minimums and stay under the forbidden maximum to succeed.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">6</span>
+          <h3>Earn Stars and Coins</h3>
+          <p>Each satisfied visitor adds mood and silver coins. Three-star every level across all 50 stages to complete the Aurora Herb Quest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="support">
+      <h2>Support</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <h3>How do I play?</h3>
+          <p>Select a pool, tap two herbs, and tap Brew. Match the visitor's primary and secondary element minimums while keeping the forbidden element low. Tutorial levels in chapter 1 guide you step by step.</p>
+        </div>
+        <div class="card">
+          <h3>Does it need internet?</h3>
+          <p>No. Aurora Herb Quest is fully offline. No ads, no in-app purchases, no accounts, no analytics, no tracking.</p>
+        </div>
+        <div class="card">
+          <h3>Need help?</h3>
+          <p>Visit the App Store product page for Aurora Herb Quest to contact support after release.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <h2>App Information</h2>
+      <div class="info-grid">
+        <div><span class="label">Genre</span><div class="value">Games / Puzzle</div></div>
+        <div><span class="label">Compatibility</span><div class="value">iOS 15.0 or later</div></div>
+        <div><span class="label">Device Support</span><div class="value">iPhone only</div></div>
+        <div><span class="label">Age Rating</span><div class="value">4+</div></div>
+        <div><span class="label">Version</span><div class="value">1.0</div></div>
+        <div><span class="label">Language</span><div class="value">English</div></div>
+        <div><span class="label">Privacy</span><div class="value">No data collected</div></div>
+        <div><span class="label">Bundle ID</span><div class="value">com.rosewood.auroraherbquest.game</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Aurora Herb Quest. All rights reserved.</div>
+    <div><a href="/privacy.html">Privacy Policy</a></div>
+  </footer>
+</body>
+</html>
